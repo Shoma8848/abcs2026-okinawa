@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asia Badminton Connect Series 2026｜交流戦案内</title>
+<style>
+  :root{
+    --bg:#f6f7f4; --card:#fff; --ink:#1d2421; --sub:#5f6b66; --line:#e1e5e2;
+    --accent:#0f7b6c; --accent-soft:#e3f2ef; --warm:#e8833a; --warm-soft:#fdf0e6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:56px}
+  body{margin:0; overflow-wrap:anywhere; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+    line-height:1.7; font-size:16px}
+  header.hero{background:var(--accent); color:#fff; padding:36px 20px 28px}
+  .hero small{display:block; opacity:.85; font-size:13px; letter-spacing:.08em}
+  .hero h1{margin:6px 0 4px; font-size:24px; line-height:1.35}
+  .hero p{margin:0; opacity:.92; font-size:14px}
+  nav{position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line);
+    display:flex; overflow-x:auto; -webkit-overflow-scrolling:touch}
+  nav a{flex:0 0 auto; padding:13px 16px; color:var(--ink); text-decoration:none; font-size:14px; font-weight:600}
+  nav a:active{background:var(--accent-soft)}
+  main{max-width:720px; margin:0 auto; padding:8px 12px 48px}
+  section{margin-top:32px}
+  h2{font-size:20px; margin:0 0 12px; padding-left:10px; border-left:5px solid var(--accent)}
+  h3{font-size:16px; margin:20px 0 8px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px}
+  .muted{color:var(--sub); font-size:14px}
+
+  /* スケジュール */
+  .day{font-weight:700; margin:20px 0 8px; font-size:15px}
+  .round{display:flex; gap:14px; align-items:flex-start}
+  .time{flex:0 0 64px; text-align:center; background:var(--accent-soft); color:var(--accent);
+    border-radius:8px; padding:6px 0; font-weight:700; line-height:1.3}
+  .time span{display:block; font-size:12px; font-weight:600}
+  .courts{flex:1; display:grid; gap:6px}
+  .court{display:flex; gap:8px; align-items:baseline; font-size:15px}
+  .court b{font-size:12px; color:var(--sub); font-weight:600; flex:0 0 auto}
+  .round + .round{margin-top:14px; padding-top:14px; border-top:1px dashed var(--line)}
+
+  /* オーダー */
+  .match-head{display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap}
+  .match-head .vs{font-size:18px; font-weight:700}
+  .match-head .meta{font-size:13px; color:var(--sub)}
+  .tabs{display:flex; gap:6px; margin:12px 0 10px}
+  .tabs button{flex:1; border:1px solid var(--line); background:#fff; border-radius:8px; padding:8px 0;
+    font:inherit; font-size:14px; font-weight:600; color:var(--sub); cursor:pointer}
+  .tabs button[aria-selected=true]{background:var(--accent); border-color:var(--accent); color:#fff}
+  table.order{width:100%; border-collapse:collapse; font-size:14px; table-layout:fixed}
+  .order th{font-size:12px; color:var(--sub); font-weight:600; text-align:left; padding:4px 6px; border-bottom:1px solid var(--line)}
+  .order td{overflow-wrap:anywhere; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top}
+  .order tr:last-child td{border-bottom:none}
+  .order .no{width:38px; text-align:center; font-weight:700; color:var(--accent)}
+  .order .ev{width:50px}
+  .ev-badge{display:inline-block; font-size:12px; font-weight:700; padding:1px 6px; border-radius:5px;
+    background:var(--accent-soft); color:var(--accent)}
+  .ev-name{display:block; font-size:11px; color:var(--sub); line-height:1.3; margin-top:2px}
+  
+  .name{display:block; font-weight:600; line-height:1.35}
+  .kana{display:block; font-size:11px; color:var(--sub); line-height:1.3; margin-bottom:3px}
+  .order .goal{font-size:11px; color:var(--warm); font-weight:700; display:block}
+  .pending{color:var(--sub); font-size:14px; background:var(--bg); border-radius:8px; padding:10px 12px}
+
+  /* ルール */
+  .lead{font-size:17px; font-weight:700; margin:0 0 6px}
+  .relay{display:grid; grid-template-columns:repeat(5,1fr); gap:4px; margin:14px 0 6px}
+  .leg{background:var(--accent-soft); border-radius:8px; padding:8px 2px; text-align:center}
+  .leg .to{font-size:18px; font-weight:800; color:var(--accent); line-height:1.1}
+  .leg .lbl{font-size:11px; color:var(--sub)}
+  .leg .sc{font-size:12px; font-weight:700; margin-top:4px}
+  .leg.final{background:var(--warm-soft)} .leg.final .to{color:var(--warm)}
+  ul.rules{margin:6px 0 0; padding-left:1.2em}
+  ul.rules li{margin:4px 0}
+  .pill{display:inline-block; background:var(--warm-soft); color:#a1521b; font-weight:700; font-size:13px;
+    border-radius:999px; padding:1px 9px; margin:2px 2px}
+  dl.kv{display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:0}
+  dl.kv dt{color:var(--sub); font-size:14px} dl.kv dd{margin:0}
+  footer{text-align:center; color:var(--sub); font-size:12px; padding:24px 16px 40px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <small>2026年度 沖縄国際交流事業</small>
+  <h1>Asia Badminton Connect Series 2026</h1>
+  <p>2026年12月12日（土）・13日（日）／日本・沖縄選抜・タイ・インドネシア</p>
+</header>
+
+<nav>
+  <a href="#schedule">対戦スケジュール</a>
+  <a href="#order">オーダー</a>
+  <a href="#rules">ルール</a>
+  <a href="#clinic">クリニック</a>
+</nav>
+
+<main>
+
+<section id="schedule">
+  <h2>交流戦 対戦スケジュール</h2>
+  <div class="card" id="schedule-body"></div>
+</section>
+
+<section id="order">
+  <h2>オーダー</h2>
+  <p class="muted">各対戦の出場選手です。セットを切り替えて確認できます。</p>
+  <div id="order-body"></div>
+</section>
+
+<section id="rules">
+  <h2>団体戦ルール</h2>
+
+  <div class="card">
+    <p class="lead">55点×3セット リレー方式</p>
+    <p style="margin:0">1セットは<b>5試合</b>（MS・WS・MD・WD・XD）を<b>リレー形式</b>でつなぎます。点数は試合をまたいで引き継ぎ、どちらかが<b>11点・22点・33点・44点</b>に届いたら次の試合へ交代。先に<b>55点</b>に到達したチームがそのセットを取ります。</p>
+
+    <div class="relay" aria-label="リレーの例">
+      <div class="leg"><div class="lbl">第1試合</div><div class="to">11</div><div class="sc">11-8</div></div>
+      <div class="leg"><div class="lbl">第2試合</div><div class="to">22</div><div class="sc">16-22</div></div>
+      <div class="leg"><div class="lbl">第3試合</div><div class="to">33</div><div class="sc">30-33</div></div>
+      <div class="leg"><div class="lbl">第4試合</div><div class="to">44</div><div class="sc">44-41</div></div>
+      <div class="leg final"><div class="lbl">第5試合</div><div class="to">55</div><div class="sc">52-55</div></div>
+    </div>
+    <p class="muted" style="margin:0">↑ 例：最終スコア 52-55 で右のチームがセット取得。54-54 になった場合は、次の1点を取ったチームがセットを取ります。</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">1．勝敗・得点</h3>
+    <ul class="rules">
+      <li>3セット中 <b>2セット先取</b>で勝利</li>
+      <li>勝敗が決まっても <b>3セットすべて実施</b>します</li>
+      <li>先に「55点」に到達したチームが1セットを取得</li>
+    </ul>
+
+    <h3>2．試合の順番・出場選手</h3>
+    <ul class="rules">
+      <li>5種目の試合順は、1〜3セット目まで<b>同じ順番</b></li>
+      <li>試合順はコイントスで決定。勝ったチームが第1・3・5試合の種目、もう一方が第2・4試合の種目を選びます</li>
+      <li>1セットあたり、1選手は<b>最大3試合</b>まで出場可能</li>
+      <li>セットごとに出場選手・ペアリングを変更可能</li>
+      <li>1対戦中、負傷交代を含め<b>3回まで</b>、セット間に出場選手を変更可能</li>
+    </ul>
+
+    <h3>3．インターバル</h3>
+    <dl class="kv">
+      <dt>セット間</dt><dd>3分</dd>
+      <dt>試合間</dt><dd>2分（例：第1試合と第2試合の間）</dd>
+      <dt>試合中</dt><dd>1分。いずれかのチームが次の点数に達したとき<br>
+        <span class="pill">6</span><span class="pill">17</span><span class="pill">28</span><span class="pill">39</span><span class="pill">50</span></dd>
+    </dl>
+
+    <h3>4．サイド変更</h3>
+    <dl class="kv">
+      <dt>第1セット</dt><dd>セットを通して一方のサイドでプレー</dd>
+      <dt>第2セット</dt><dd>セットを通してもう一方のサイドでプレー</dd>
+      <dt>第3セット</dt><dd>試合中インターバルのときにサイドを変更</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">種目の略称</h3>
+    <dl class="kv">
+      <dt>MS</dt><dd>男子シングルス</dd>
+      <dt>WS</dt><dd>女子シングルス</dd>
+      <dt>MD</dt><dd>男子ダブルス</dd>
+      <dt>WD</dt><dd>女子ダブルス</dd>
+      <dt>XD</dt><dd>混合ダブルス</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="clinic">
+  <h2>クリニック</h2>
+  <div class="card">
+    <dl class="kv">
+      <dt>日程</dt><dd>① 中高生向け　12月12日（土）17:30〜（予定）<br>② 小学生向け　12月13日（日）14:00〜（予定）</dd>
+      <dt>講師</dt><dd>舛田圭太、潮田玲子、栗原文音</dd>
+      <dt>面数</dt><dd>調整中</dd>
+    </dl>
+    <p class="muted" style="margin:10px 0 0">参加者は事前に決定しております。見学は無料で可能です。</p>
+  </div>
+</section>
+
+</main>
+
+<footer>Asia Badminton Connect Series 2026　2026年度 沖縄国際交流事業</footer>
+
+<script src="data/orders.js"></script>
+<script>
+// ===== 対戦スケジュール（イベント情報資料.pptx より）=====
+const SCHEDULE = [
+  { day:'12月12日（土）1日目', rounds:[
+    { name:'第1戦', time:'10:00', matches:[{court:1, teams:['日本','沖縄選抜']},{court:2, teams:['タイ','インドネシア']}] },
+    { name:'第2戦', time:'15:00', matches:[{court:1, teams:['日本','インドネシア']},{court:2, teams:['タイ','沖縄選抜']}] },
+  ]},
+  { day:'12月13日（日）2日目', rounds:[
+    { name:'第3戦', time:'10:00', matches:[{court:1, teams:['日本','タイ']},{court:2, teams:['インドネシア','沖縄選抜']}] },
+  ]},
+];
+const EV = {MS:'男子シングルス', WS:'女子シングルス', MD:'男子ダブルス', WD:'女子ダブルス', XD:'混合ダブルス'};
+const ORDERS = window.ORDERS || [];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// スケジュール
+document.getElementById('schedule-body').innerHTML = SCHEDULE.map(d => `
+  <div class="day">■ ${d.day}</div>
+  ${d.rounds.map(r => `
+    <div class="round">
+      <div class="time"><span>${r.name}</span>${r.time}〜</div>
+      <div class="courts">${r.matches.map(m => `<div class="court"><b>コート${m.court}</b>${esc(m.teams[0])} vs ${esc(m.teams[1])}</div>`).join('')}</div>
+    </div>`).join('')}
+`).join('');
+
+// オーダー：スケジュールの左右に合わせて並べる（ファイル側のチーム順は問わない）
+function findOrder(a, b){
+  for (const o of ORDERS){
+    if (o['チーム1']===a && o['チーム2']===b) return {o, flip:false};
+    if (o['チーム1']===b && o['チーム2']===a) return {o, flip:true};
+  }
+  return null;
+}
+const players = ps => ps.length
+  ? ps.map(p => `<span class="name">${esc(p['氏名'])}</span><span class="kana">${esc(p['読み'])}</span>`).join('')
+  : '<span class="muted">未定</span>';
+
+function orderTable(games, flip, a, b){
+  return `<table class="order">
+    <thead><tr><th class="no">順</th><th class="ev">種目</th><th>${esc(a)}</th><th>${esc(b)}</th></tr></thead>
+    <tbody>${games.map(g => {
+      const L = flip ? g['右'] : g['左'], R = flip ? g['左'] : g['右'];
+      return `<tr>
+        <td class="no">${g['順番'] ?? '–'}${g['順番'] ? `<span class="goal">${g['順番']*11}点</span>` : ''}</td>
+        <td class="ev"><span class="ev-badge" title="${EV[g['種目']]||''}">${g['種目']}</span></td>
+        <td class="pl">${players(L)}</td>
+        <td class="pl">${players(R)}</td>
+      </tr>`;}).join('')}
+    </tbody></table>`;
+}
+
+let uid = 0;
+document.getElementById('order-body').innerHTML = SCHEDULE.flatMap(d => d.rounds.flatMap(r => r.matches.map(m => {
+  const [a, b] = m.teams, hit = findOrder(a, b), id = 'm' + (uid++);
+  let body;
+  if (!hit) {
+    body = '<div class="pending">オーダー発表前です。決まり次第掲載します。</div>';
+  } else {
+    const sets = hit.o['セット'];
+    body = `<div class="tabs" role="tablist">${sets.map((s,i) =>
+        `<button role="tab" aria-selected="${i===0}" data-m="${id}" data-i="${i}">第${s['セット']}セット</button>`).join('')}</div>
+      ${sets.map((s,i) => `<div class="set" data-m="${id}" data-i="${i}" ${i? 'hidden':''}>${orderTable(s['試合'], hit.flip, a, b)}</div>`).join('')}`;
+  }
+  return `<div class="card">
+    <div class="match-head"><span class="vs">${esc(a)} vs ${esc(b)}</span>
+      <span class="meta">${d.day.replace(/（.）.*/, '')} ${r.name} ${r.time}〜／コート${m.court}</span></div>
+    ${body}
+  </div>`;
+}))).join('');
+
+document.getElementById('order-body').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-m]'); if (!btn) return;
+  const {m, i} = btn.dataset;
+  document.querySelectorAll(`[data-m="${m}"]`).forEach(el => {
+    if (el.tagName === 'BUTTON') el.setAttribute('aria-selected', el.dataset.i === i);
+    else el.hidden = el.dataset.i !== i;
+  });
+});
+</script>
+</body>
+</html>
