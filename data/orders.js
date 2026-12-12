@@ -1512,8 +1512,8 @@ window.ORDERS = [
       "右": [
        {
         "チーム": "タイ",
-        "氏名": "Nadda Krirkkitaya",
-        "読み": "ナッダー・クルークキッタヤー"
+        "氏名": "Phitchayathida Phiphatthanabodi",
+        "読み": "ピッチャヤティダー・ピパッタナボディー"
        }
       ],
       "シート": "３SWS",
@@ -1537,13 +1537,13 @@ window.ORDERS = [
       "右": [
        {
         "チーム": "タイ",
-        "氏名": "Nopporn Chaipar",
-        "読み": "ノッポーン・シャイパー"
+        "氏名": "Shuwichak Meechai",
+        "読み": "スウィチャック・ミーチャイ"
        },
        {
         "チーム": "タイ",
-        "氏名": "Rabchai Vongvai",
-        "読み": "ラブチャイ・ウォンワイ"
+        "氏名": "Nopporn Chaipar",
+        "読み": "ノッポーン・シャイパー"
        }
       ],
       "シート": "３SMD",
@@ -1597,13 +1597,13 @@ window.ORDERS = [
       "右": [
        {
         "チーム": "タイ",
-        "氏名": "Tachapat Simyindee",
-        "読み": "テチャパット・シムインディー"
+        "氏名": "Rabchai Vongvai",
+        "読み": "ラブチャイ・ウォンワイ"
        },
        {
         "チーム": "タイ",
-        "氏名": "Shanitzada Whantongkhum",
-        "読み": "チャニッサダー・ウェントーンカム"
+        "氏名": "Sirikhorn Chongcharoen",
+        "読み": "シリコーン・チョンチャルーン"
        }
       ],
       "シート": "３SXD",
