@@ -24,7 +24,7 @@ def team_of(part, teams):
 
 def read_file(path, warns):
     name = norm(os.path.basename(path))
-    m = re.match(r'(.+?)\s*(?:vs|VS|ｖｓ|対)\s*(.+?)\s*第\s*([0-9０-９])\s*セット', name)
+    m = re.match(r'(.+?)\s*(?:vs|VS|Vs|ｖｓ|v|V|ｖ|対)\s*(.+?)\s*第\s*([0-9０-９])\s*セット', name)
     if not m:
         warns.append(f'{name}: ファイル名が「AvsB第Nセット.xlsx」の形でないため読み飛ばし')
         return None
