@@ -80,8 +80,8 @@ def main():
     warns = []
     for path in sorted(glob.glob(os.path.join(folder, '**', '*.xlsx'), recursive=True)):
         base = norm(os.path.basename(path))
-        if base.startswith('~$'):
-            continue
+        if base.startswith('~$') or base.startswith('試合結果'):
+            continue   # 試合結果.xlsx は tools/extract_results.py で読む
         day = norm(os.path.basename(os.path.dirname(path)))
         try:
             got = read_file(path, warns)

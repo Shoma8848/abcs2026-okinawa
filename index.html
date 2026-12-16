@@ -61,6 +61,23 @@
   .name{display:block; font-weight:600; line-height:1.35}
   .kana{display:block; font-size:11px; color:var(--sub); line-height:1.3; margin-bottom:3px}
   .order .goal{font-size:11px; color:var(--warm); font-weight:700; display:block}
+  /* 結果 */
+  .res{display:inline-block; font-weight:800; font-size:13px; padding:1px 8px; border-radius:6px; background:var(--warm-soft); color:#a1521b; margin-left:6px; white-space:nowrap}
+  .score-line{display:flex; align-items:center; justify-content:center; gap:14px; margin:10px 0 0; padding:8px; background:var(--bg); border-radius:8px; font-weight:700}
+  .score-line .big{font-size:22px; letter-spacing:.04em}
+  .score-line .w{color:var(--accent)}
+  .order .sc{width:56px; text-align:center; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums}
+  .order .sc .w{color:var(--accent)}
+  .order .sc small{display:block; font-size:10px; color:var(--sub); font-weight:600}
+  .set-sum{font-size:13px; color:var(--sub); margin:0 0 6px}
+  .set-sum b{color:var(--accent)}
+  .tabs button small{display:block; font-size:11px; font-weight:600; opacity:.85}
+  table.stand{width:100%; border-collapse:collapse; font-size:14px; font-variant-numeric:tabular-nums}
+  .stand th{font-size:12px; color:var(--sub); font-weight:600; padding:4px 6px; border-bottom:1px solid var(--line); text-align:center}
+  .stand td{padding:8px 6px; border-bottom:1px solid var(--line); text-align:center}
+  .stand tr:last-child td{border-bottom:none}
+  .stand td.tm{text-align:left; font-weight:700}
+  .stand td.rk{font-weight:800; color:var(--accent); width:36px}
   .pending{color:var(--sub); font-size:14px; background:var(--bg); border-radius:8px; padding:10px 12px}
 
   /* ルール */
@@ -90,7 +107,8 @@
 
 <nav>
   <a href="#schedule">対戦スケジュール</a>
-  <a href="#order">オーダー</a>
+  <a href="#standings">結果</a>
+  <a href="#order">オーダー・結果</a>
   <a href="#rules">ルール</a>
   <a href="#clinic">クリニック</a>
 </nav>
@@ -102,9 +120,14 @@
   <div class="card" id="schedule-body"></div>
 </section>
 
+<section id="standings">
+  <h2>総合結果</h2>
+  <div class="card" id="standings-body"></div>
+</section>
+
 <section id="order">
-  <h2>オーダー</h2>
-  <p class="muted">各対戦の出場選手です。セットを切り替えて確認できます。</p>
+  <h2>オーダー・結果</h2>
+  <p class="muted">各対戦の出場選手とスコアです。セットを切り替えて確認できます。スコアは各試合終了時点の累計です。</p>
   <div id="order-body"></div>
 </section>
 
@@ -187,6 +210,7 @@
 <footer>Asia Badminton Connect Series 2026　2026年度 沖縄国際交流事業</footer>
 
 <script src="data/orders.js"></script>
+<script src="data/results.js"></script>
 <script>
 // ===== 対戦スケジュール（イベント情報資料.pptx より）=====
 const SCHEDULE = [
@@ -200,7 +224,25 @@ const SCHEDULE = [
 ];
 const EV = {MS:'男子シングルス', WS:'女子シングルス', MD:'男子ダブルス', WD:'女子ダブルス', XD:'混合ダブルス'};
 const ORDERS = window.ORDERS || [];
+const RESULTS = window.RESULTS || [];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// 結果：スケジュールの左右（a, b）に合わせて取り出す
+function findResult(a, b){
+  for (const r of RESULTS){
+    const flip = r['チーム1']===b && r['チーム2']===a;
+    if (!flip && !(r['チーム1']===a && r['チーム2']===b)) continue;
+    const sw = x => flip ? [x[1], x[0]] : x;
+    return { sets: r['セット'].map(s => ({no:s['セット'], cum:s['累計'].map(sw), fin:sw(s['最終']), win:s['勝者']})),
+             count: sw(r['セット数']) };
+  }
+  return null;
+}
+const done = R => R && R.sets.length && R.sets.every(s => s.win);
+function resBadge(a, b){
+  const R = findResult(a, b);
+  return done(R) ? `<span class="res">${R.count[0]}-${R.count[1]}</span>` : '';
+}
 
 // スケジュール
 document.getElementById('schedule-body').innerHTML = SCHEDULE.map(d => `
@@ -208,7 +250,7 @@ document.getElementById('schedule-body').innerHTML = SCHEDULE.map(d => `
   ${d.rounds.map(r => `
     <div class="round">
       <div class="time"><span>${r.name}</span>${r.time}〜</div>
-      <div class="courts">${r.matches.map(m => `<div class="court"><b>コート${m.court}</b>${esc(m.teams[0])} vs ${esc(m.teams[1])}</div>`).join('')}</div>
+      <div class="courts">${r.matches.map(m => `<div class="court"><b>コート${m.court}</b>${esc(m.teams[0])} vs ${esc(m.teams[1])}${resBadge(m.teams[0], m.teams[1])}</div>`).join('')}</div>
     </div>`).join('')}
 `).join('');
 
@@ -224,15 +266,22 @@ const players = ps => ps.length
   ? ps.map(p => `<span class="name">${esc(p['氏名'])}</span><span class="kana">${esc(p['読み'])}</span>`).join('')
   : '<span class="muted">未定</span>';
 
-function orderTable(games, flip, a, b){
+function scoreCell(S, k){
+  const x = S && S.cum[k-1];
+  if (!x || x[0]==null || x[1]==null) return '<td class="sc"><span class="muted">–</span></td>';
+  const [l, r] = x, w = Math.max(l, r);
+  return `<td class="sc"><span class="${l===w?'w':''}">${l}</span>-<span class="${r===w?'w':''}">${r}</span></td>`;
+}
+function orderTable(games, flip, a, b, S){
   return `<table class="order">
-    <thead><tr><th class="no">順</th><th class="ev">種目</th><th>${esc(a)}</th><th>${esc(b)}</th></tr></thead>
+    <thead><tr><th class="no">順</th><th class="ev">種目</th><th>${esc(a)}</th>${S?'<th class="sc">スコア</th>':''}<th>${esc(b)}</th></tr></thead>
     <tbody>${games.map(g => {
       const L = flip ? g['右'] : g['左'], R = flip ? g['左'] : g['右'];
       return `<tr>
         <td class="no">${g['順番'] ?? '–'}${g['順番'] ? `<span class="goal">${g['順番']*11}点</span>` : ''}</td>
         <td class="ev"><span class="ev-badge" title="${EV[g['種目']]||''}">${g['種目']}</span></td>
         <td class="pl">${players(L)}</td>
+        ${S ? scoreCell(S, g['順番']) : ''}
         <td class="pl">${players(R)}</td>
       </tr>`;}).join('')}
     </tbody></table>`;
@@ -240,22 +289,53 @@ function orderTable(games, flip, a, b){
 
 let uid = 0;
 document.getElementById('order-body').innerHTML = SCHEDULE.flatMap(d => d.rounds.flatMap(r => r.matches.map(m => {
-  const [a, b] = m.teams, hit = findOrder(a, b), id = 'm' + (uid++);
+  const [a, b] = m.teams, hit = findOrder(a, b), res = findResult(a, b), id = 'm' + (uid++);
   let body;
   if (!hit) {
     body = '<div class="pending">オーダー発表前です。決まり次第掲載します。</div>';
   } else {
     const sets = hit.o['セット'];
-    body = `<div class="tabs" role="tablist">${sets.map((s,i) =>
-        `<button role="tab" aria-selected="${i===0}" data-m="${id}" data-i="${i}">第${s['セット']}セット</button>`).join('')}</div>
-      ${sets.map((s,i) => `<div class="set" data-m="${id}" data-i="${i}" ${i? 'hidden':''}>${orderTable(s['試合'], hit.flip, a, b)}</div>`).join('')}`;
+    const S = no => res && res.sets.find(x => x.no === no);
+    body = `<div class="tabs" role="tablist">${sets.map((s,i) => { const r = S(s['セット']);
+        return `<button role="tab" aria-selected="${i===0}" data-m="${id}" data-i="${i}">第${s['セット']}セット${r ? `<small>${r.fin[0]}-${r.fin[1]}</small>` : ''}</button>`; }).join('')}</div>
+      ${sets.map((s,i) => { const r = S(s['セット']);
+        const sum = r && r.win ? `<p class="set-sum">第${s['セット']}セット <b>${esc(r.win)}</b> が取得（${r.fin[0]}-${r.fin[1]}）</p>` : '';
+        return `<div class="set" data-m="${id}" data-i="${i}" ${i? 'hidden':''}>${sum}${orderTable(s['試合'], hit.flip, a, b, r)}</div>`; }).join('')}`;
   }
+  const line = done(res) ? `<div class="score-line"><span class="${res.count[0]>res.count[1]?'w':''}">${esc(a)}</span>
+      <span class="big">${res.count[0]} - ${res.count[1]}</span><span class="${res.count[1]>res.count[0]?'w':''}">${esc(b)}</span></div>` : '';
   return `<div class="card">
     <div class="match-head"><span class="vs">${esc(a)} vs ${esc(b)}</span>
       <span class="meta">${d.day.replace(/（.）.*/, '')} ${r.name} ${r.time}〜／コート${m.court}</span></div>
+    ${line}
     ${body}
   </div>`;
 }))).join('');
+
+// 総合結果（勝数 → 取得セット差 → 得失点差 の順）
+(function(){
+  const T = {};
+  const add = t => T[t] ??= {t, w:0, l:0, sw:0, sl:0, pf:0, pa:0};
+  const fin = RESULTS.filter(r => r['セット'].length && r['セット'].every(s => s['勝者']));
+  if (!fin.length){
+    document.getElementById('standings-body').innerHTML = '<div class="pending">試合終了後に掲載します。</div>';
+    return;
+  }
+  for (const r of fin){
+    const [a, b] = [r['チーム1'], r['チーム2']], [x, y] = r['セット数'];
+    add(a); add(b);
+    T[a].sw += x; T[a].sl += y; T[b].sw += y; T[b].sl += x;
+    if (x > y){ T[a].w++; T[b].l++; } else { T[b].w++; T[a].l++; }
+    for (const s of r['セット']){ T[a].pf += s['最終'][0]; T[a].pa += s['最終'][1]; T[b].pf += s['最終'][1]; T[b].pa += s['最終'][0]; }
+  }
+  const rows = Object.values(T).sort((p, q) => q.w - p.w || (q.sw-q.sl) - (p.sw-p.sl) || (q.pf-q.pa) - (p.pf-p.pa));
+  const sg = n => n > 0 ? '+' + n : String(n);
+  document.getElementById('standings-body').innerHTML = `<table class="stand">
+    <thead><tr><th>順位</th><th style="text-align:left">チーム</th><th>勝敗</th><th>セット</th><th>得失点</th></tr></thead>
+    <tbody>${rows.map((t, i) => `<tr><td class="rk">${i+1}</td><td class="tm">${esc(t.t)}</td>
+      <td>${t.w}勝${t.l}敗</td><td>${t.sw}-${t.sl}</td><td>${sg(t.pf - t.pa)}</td></tr>`).join('')}</tbody></table>
+    <p class="muted" style="margin:8px 0 0">勝数 → セット差 → 得失点差の順で並べています。</p>`;
+})();
 
 document.getElementById('order-body').addEventListener('click', e => {
   const btn = e.target.closest('button[data-m]'); if (!btn) return;
