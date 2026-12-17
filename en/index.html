@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asia Badminton Connect Series 2026 | Team Match Guide</title>
+<style>
+  :root{
+    --bg:#f6f7f4; --card:#fff; --ink:#1d2421; --sub:#5f6b66; --line:#e1e5e2;
+    --accent:#0f7b6c; --accent-soft:#e3f2ef; --warm:#e8833a; --warm-soft:#fdf0e6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:56px}
+  body{margin:0; overflow-wrap:anywhere; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+    line-height:1.7; font-size:16px}
+  header.hero{background:var(--accent); color:#fff; padding:36px 20px 28px}
+  .hero small{display:block; opacity:.85; font-size:13px; letter-spacing:.08em}
+  .hero h1{margin:6px 0 4px; font-size:24px; line-height:1.35}
+  .hero p{margin:0; opacity:.92; font-size:14px}
+  nav{position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line);
+    display:flex; overflow-x:auto; -webkit-overflow-scrolling:touch}
+  nav a{flex:0 0 auto; padding:13px 16px; color:var(--ink); text-decoration:none; font-size:14px; font-weight:600}
+  nav a:active{background:var(--accent-soft)}
+  main{max-width:720px; margin:0 auto; padding:8px 12px 48px}
+  section{margin-top:32px}
+  h2{font-size:20px; margin:0 0 12px; padding-left:10px; border-left:5px solid var(--accent)}
+  h3{font-size:16px; margin:20px 0 8px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px}
+  .muted{color:var(--sub); font-size:14px}
+
+  /* スケジュール */
+  .day{font-weight:700; margin:20px 0 8px; font-size:15px}
+  .round{display:flex; gap:14px; align-items:flex-start}
+  .time{flex:0 0 64px; text-align:center; background:var(--accent-soft); color:var(--accent);
+    border-radius:8px; padding:6px 0; font-weight:700; line-height:1.3}
+  .time span{display:block; font-size:12px; font-weight:600}
+  .courts{flex:1; display:grid; gap:6px}
+  .court{display:flex; gap:8px; align-items:baseline; font-size:15px}
+  .court b{font-size:12px; color:var(--sub); font-weight:600; flex:0 0 auto}
+  .round + .round{margin-top:14px; padding-top:14px; border-top:1px dashed var(--line)}
+
+  /* オーダー */
+  .match-head{display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap}
+  .match-head .vs{font-size:18px; font-weight:700}
+  .match-head .meta{font-size:13px; color:var(--sub)}
+  .tabs{display:flex; gap:6px; margin:12px 0 10px}
+  .tabs button{flex:1; border:1px solid var(--line); background:#fff; border-radius:8px; padding:8px 0;
+    font:inherit; font-size:14px; font-weight:600; color:var(--sub); cursor:pointer}
+  .tabs button[aria-selected=true]{background:var(--accent); border-color:var(--accent); color:#fff}
+  table.order{width:100%; border-collapse:collapse; font-size:14px; table-layout:fixed}
+  .order th{font-size:12px; color:var(--sub); font-weight:600; text-align:left; padding:4px 6px; border-bottom:1px solid var(--line)}
+  .order td{overflow-wrap:anywhere; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top}
+  .order tr:last-child td{border-bottom:none}
+  .order .no{width:38px; text-align:center; font-weight:700; color:var(--accent)}
+  .order .ev{width:50px}
+  .ev-badge{display:inline-block; font-size:12px; font-weight:700; padding:1px 6px; border-radius:5px;
+    background:var(--accent-soft); color:var(--accent)}
+  .ev-name{display:block; font-size:11px; color:var(--sub); line-height:1.3; margin-top:2px}
+  
+  .name{display:block; font-weight:600; line-height:1.35}
+  .kana{display:block; font-size:11px; color:var(--sub); line-height:1.3; margin-bottom:3px}
+  .order .goal{font-size:11px; color:var(--warm); font-weight:700; display:block}
+  /* 結果 */
+  .res{display:inline-block; font-weight:800; font-size:13px; padding:1px 8px; border-radius:6px; background:var(--warm-soft); color:#a1521b; margin-left:6px; white-space:nowrap}
+  .score-line{display:flex; align-items:center; justify-content:center; gap:14px; margin:10px 0 0; padding:8px; background:var(--bg); border-radius:8px; font-weight:700}
+  .score-line .big{font-size:22px; letter-spacing:.04em}
+  .score-line .w{color:var(--accent)}
+  .order .sc{width:56px; text-align:center; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums}
+  .order .sc .w{color:var(--accent)}
+  .order .sc small{display:block; font-size:10px; color:var(--sub); font-weight:600}
+  .set-sum{font-size:13px; color:var(--sub); margin:0 0 6px}
+  .set-sum b{color:var(--accent)}
+  .tabs button small{display:block; font-size:11px; font-weight:600; opacity:.85}
+  table.stand{width:100%; border-collapse:collapse; font-size:14px; font-variant-numeric:tabular-nums}
+  .stand th{font-size:12px; color:var(--sub); font-weight:600; padding:4px 6px; border-bottom:1px solid var(--line); text-align:center}
+  .stand td{padding:8px 6px; border-bottom:1px solid var(--line); text-align:center}
+  .stand tr:last-child td{border-bottom:none}
+  .stand td.tm{text-align:left; font-weight:700}
+  .stand td.rk{font-weight:800; color:var(--accent); width:36px}
+  .pending{color:var(--sub); font-size:14px; background:var(--bg); border-radius:8px; padding:10px 12px}
+
+  /* ルール */
+  .lead{font-size:17px; font-weight:700; margin:0 0 6px}
+  .relay{display:grid; grid-template-columns:repeat(5,1fr); gap:4px; margin:14px 0 6px}
+  .leg{background:var(--accent-soft); border-radius:8px; padding:8px 2px; text-align:center}
+  .leg .to{font-size:18px; font-weight:800; color:var(--accent); line-height:1.1}
+  .leg .lbl{font-size:11px; color:var(--sub)}
+  .leg .sc{font-size:12px; font-weight:700; margin-top:4px}
+  .leg.final{background:var(--warm-soft)} .leg.final .to{color:var(--warm)}
+  ul.rules{margin:6px 0 0; padding-left:1.2em}
+  ul.rules li{margin:4px 0}
+  .pill{display:inline-block; background:var(--warm-soft); color:#a1521b; font-weight:700; font-size:13px;
+    border-radius:999px; padding:1px 9px; margin:2px 2px}
+  dl.kv{display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:0}
+  dl.kv dt{color:var(--sub); font-size:14px} dl.kv dd{margin:0}
+  footer{text-align:center; color:var(--sub); font-size:12px; padding:24px 16px 40px}
+  .lang{display:flex; justify-content:flex-end; gap:6px; margin:-20px 0 14px}
+  .lang a{color:#fff; text-decoration:none; font-size:13px; font-weight:700; padding:4px 12px;
+    border:1px solid rgba(255,255,255,.6); border-radius:999px}
+  .lang a[aria-current]{background:#fff; color:var(--accent); border-color:#fff}
+  .order .sc{width:62px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="lang"><a href="../index.html" lang="ja" hreflang="ja">日本語</a><a href="index.html" aria-current="page">English</a></div>
+  <small>FY2026 Okinawa International Exchange Program</small>
+  <h1>Asia Badminton Connect Series 2026</h1>
+  <p>December 12 (Sat) – 13 (Sun), 2026 / Japan, Okinawa Selection, Thailand, Indonesia</p>
+</header>
+
+<nav>
+  <a href="#schedule">Schedule</a>
+  <a href="#standings">Standings</a>
+  <a href="#order">Line-ups &amp; Results</a>
+  <a href="#rules">Rules</a>
+  <a href="#clinic">Clinic</a>
+</nav>
+
+<main>
+
+<section id="schedule">
+  <h2>Team Match Schedule</h2>
+  <div class="card" id="schedule-body"></div>
+</section>
+
+<section id="standings">
+  <h2>Overall Standings</h2>
+  <div class="card" id="standings-body"></div>
+</section>
+
+<section id="order">
+  <h2>Line-ups &amp; Results</h2>
+  <p class="muted">Players and scores for each tie. Switch between sets using the tabs. Scores shown are running totals at the end of each match.</p>
+  <div id="order-body"></div>
+</section>
+
+<section id="rules">
+  <h2>Team Competition Rules</h2>
+
+  <div class="card">
+    <p class="lead">3 sets of 55 points – Relay format</p>
+    <p style="margin:0">Each set consists of <b>5 matches</b> (MS, WS, MD, WD, XD) played as a <b>relay</b>. The score carries over from match to match. When either team reaches <b>11, 22, 33 or 44 points</b>, play moves on to the next match. The first team to reach <b>55 points</b> wins the set.</p>
+
+    <div class="relay" aria-label="Relay example">
+      <div class="leg"><div class="lbl">Match 1</div><div class="to">11</div><div class="sc">11-8</div></div>
+      <div class="leg"><div class="lbl">Match 2</div><div class="to">22</div><div class="sc">16-22</div></div>
+      <div class="leg"><div class="lbl">Match 3</div><div class="to">33</div><div class="sc">30-33</div></div>
+      <div class="leg"><div class="lbl">Match 4</div><div class="to">44</div><div class="sc">44-41</div></div>
+      <div class="leg final"><div class="lbl">Match 5</div><div class="to">55</div><div class="sc">52-55</div></div>
+    </div>
+    <p class="muted" style="margin:0">↑ Example: final score 52-55, so the team on the right wins the set. At 54-54, the team that wins the next point wins the set.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">1. Winning a tie / Scoring</h3>
+    <ul class="rules">
+      <li>The first team to win <b>2 of 3 sets</b> wins the tie</li>
+      <li><b>All 3 sets are played</b> even after the winner is decided</li>
+      <li>The first team to reach 55 points wins the set</li>
+    </ul>
+
+    <h3>2. Match order / Players</h3>
+    <ul class="rules">
+      <li>The order of the 5 events is <b>the same</b> in sets 1 to 3</li>
+      <li>The order is decided by coin toss. The winning team chooses the events for matches 1, 3 and 5; the other team chooses the events for matches 2 and 4</li>
+      <li>Each player may play <b>up to 3 matches</b> per set</li>
+      <li>Players and pairings may be changed for each set</li>
+      <li>Players may be changed between sets <b>up to 3 times</b> per tie, including substitutions for injury</li>
+    </ul>
+
+    <h3>3. Intervals</h3>
+    <dl class="kv">
+      <dt>Between sets</dt><dd>3 minutes</dd>
+      <dt>Between matches</dt><dd>2 minutes (e.g. between match 1 and match 2)</dd>
+      <dt>During a match</dt><dd>1 minute, when either team reaches<br>
+        <span class="pill">6</span><span class="pill">17</span><span class="pill">28</span><span class="pill">39</span><span class="pill">50</span></dd>
+    </dl>
+
+    <h3>4. Change of ends</h3>
+    <dl class="kv">
+      <dt>Set 1</dt><dd>Played on one side for the whole set</dd>
+      <dt>Set 2</dt><dd>Played on the other side for the whole set</dd>
+      <dt>Set 3</dt><dd>Teams change ends at the in-match intervals</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Event abbreviations</h3>
+    <dl class="kv">
+      <dt>MS</dt><dd>Men's Singles</dd>
+      <dt>WS</dt><dd>Women's Singles</dd>
+      <dt>MD</dt><dd>Men's Doubles</dd>
+      <dt>WD</dt><dd>Women's Doubles</dd>
+      <dt>XD</dt><dd>Mixed Doubles</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="clinic">
+  <h2>Clinic</h2>
+  <div class="card">
+    <dl class="kv">
+      <dt>Dates</dt><dd>① Junior &amp; senior high school students: Dec 12 (Sat) from 17:30 (tentative)<br>② Elementary school students: Dec 13 (Sun) from 14:00 (tentative)</dd>
+      <dt>Coaches</dt><dd>Keita Masuda, Reiko Shiota, Ayane Kurihara</dd>
+      <dt>Courts</dt><dd>To be confirmed</dd>
+    </dl>
+    <p class="muted" style="margin:10px 0 0">Participants have already been selected. Spectators are welcome free of charge.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>Asia Badminton Connect Series 2026　FY2026 Okinawa International Exchange Program</footer>
+
+<script src="../data/orders.js"></script>
+<script src="../data/results.js"></script>
+<script>
+// ===== English version: data is shared with the Japanese page (../data/*.js) =====
+const TEAM = {'日本':'Japan', '沖縄選抜':'Okinawa Selection', 'タイ':'Thailand', 'インドネシア':'Indonesia'};
+const tm = t => TEAM[t] || t;
+
+// Romanized names of Japanese players (given name first). Edit here to change a spelling.
+const ROMAJI = {
+  '天野 愉斗':'Yuto Amano', '山田 樹莉乃':'Kirino Yamada', '小谷 龍生':'Ryuki Kodani', '山田 茉央':'Mao Yamada',
+  '角倉 蓮太':'Renta Sumikura', '渡邊 世怜菜':'Serena Watanabe', '坂下 明音':'Akane Sakashita', '苅田 未衣':'Mii Karita',
+  '長谷川 純斗':'Sumito Hasegawa', '古賀 海奈':'Mina Koga', '髙橋 慎吾':'Shingo Takahashi', '長神 旺征':'Osei Nagami',
+  '向井 朔':'Saku Mukai', '宮城 誠士':'Makoto Miyagi', '金城 愛菜':'Mana Kinjo', '金城 澄星':'Kiyora Kinjo',
+  '松田 昴':'Subaru Matsuda', '東 新太':'Arata Azuma', '島袋 遥':'Yo Shimabukuro', '金城 沙彩':'Saaya Kinjo',
+  '玉城 れあ':'Rea Tamaki', '稲嶺 笑愛':'Ena Inamine', '徳田 凰希':'Oki Tokuda', '上原 梯華':'Taika Uehara',
+  '山城 澪奈':'Miona Yamashiro', '呉屋 柚月':'Yuzu Goya',
+};
+// Fallback for players added later: romanize the katakana reading (Hepburn, long vowels shortened).
+const KANA = (() => {
+  const m = {}, rows = 'ア a イ i ウ u エ e オ o カ ka キ ki ク ku ケ ke コ ko サ sa シ shi ス su セ se ソ so タ ta チ chi ツ tsu テ te ト to ナ na ニ ni ヌ nu ネ ne ノ no ハ ha ヒ hi フ fu ヘ he ホ ho マ ma ミ mi ム mu メ me モ mo ヤ ya ユ yu ヨ yo ラ ra リ ri ル ru レ re ロ ro ワ wa ヲ o ン n ガ ga ギ gi グ gu ゲ ge ゴ go ザ za ジ ji ズ zu ゼ ze ゾ zo ダ da ヂ ji ヅ zu デ de ド do バ ba ビ bi ブ bu ベ be ボ bo パ pa ピ pi プ pu ペ pe ポ po ァ a ィ i ゥ u ェ e ォ o'.split(' ');
+  for (let i = 0; i < rows.length; i += 2) m[rows[i]] = rows[i+1];
+  return m;
+})();
+function kanaToRomaji(k){
+  const s = k.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
+  let out = '';
+  for (let i = 0; i < s.length; i++){
+    const c = s[i], n = s[i+1];
+    if (c === 'ッ'){ const r = KANA[n] || ''; out += r.startsWith('ch') ? 't' : r[0] || ''; continue; }
+    if (c === 'ー') continue;
+    if ('ャュョ'.includes(n) && KANA[c]){ const y = {ャ:'a', ュ:'u', ョ:'o'}[n], b = KANA[c];
+      out += /^(shi|chi|ji)$/.test(b) ? b.slice(0, -1) + y : b.slice(0, -1) + 'y' + y; i++; continue; }
+    out += KANA[c] ?? c;
+  }
+  return out.replace(/ou|oo/g, 'o').replace(/uu/g, 'u').replace(/n(?=[bmp])/g, 'm').replace(/^./, c => c.toUpperCase());
+}
+function nameEn(p){
+  const n = p['氏名'];
+  if (!/[^\x00-\x7f]/.test(n)) return n;           // already in Latin letters
+  if (ROMAJI[n]) return ROMAJI[n];
+  const parts = String(p['読み'] || '').trim().split(/[\s　]+/).filter(Boolean);
+  return parts.length ? parts.map(kanaToRomaji).reverse().join(' ') : n;
+}
+
+const SCHEDULE = [
+  { day:'Day 1 – Sat, Dec 12', short:'Day 1', rounds:[
+    { name:'Round 1', time:'10:00', matches:[{court:1, teams:['日本','沖縄選抜']},{court:2, teams:['タイ','インドネシア']}] },
+    { name:'Round 2', time:'15:00', matches:[{court:1, teams:['日本','インドネシア']},{court:2, teams:['タイ','沖縄選抜']}] },
+  ]},
+  { day:'Day 2 – Sun, Dec 13', short:'Day 2', rounds:[
+    { name:'Round 3', time:'9:45', matches:[{court:1, teams:['日本','タイ']},{court:2, teams:['インドネシア','沖縄選抜']}] },
+  ]},
+];
+const EV = {MS:"Men's Singles", WS:"Women's Singles", MD:"Men's Doubles", WD:"Women's Doubles", XD:'Mixed Doubles'};
+const ORDERS = window.ORDERS || [];
+const RESULTS = window.RESULTS || [];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function findResult(a, b){
+  for (const r of RESULTS){
+    const flip = r['チーム1']===b && r['チーム2']===a;
+    if (!flip && !(r['チーム1']===a && r['チーム2']===b)) continue;
+    const sw = x => flip ? [x[1], x[0]] : x;
+    return { sets: r['セット'].map(s => ({no:s['セット'], cum:s['累計'].map(sw), fin:sw(s['最終']), win:s['勝者']})),
+             count: sw(r['セット数']) };
+  }
+  return null;
+}
+const done = R => R && R.sets.length && R.sets.every(s => s.win);
+function resBadge(a, b){
+  const R = findResult(a, b);
+  return done(R) ? `<span class="res">${R.count[0]}-${R.count[1]}</span>` : '';
+}
+
+document.getElementById('schedule-body').innerHTML = SCHEDULE.map(d => `
+  <div class="day">■ ${d.day}</div>
+  ${d.rounds.map(r => `
+    <div class="round">
+      <div class="time"><span>${r.name}</span>${r.time}</div>
+      <div class="courts">${r.matches.map(m => `<div class="court"><b>Court ${m.court}</b>${esc(tm(m.teams[0]))} vs ${esc(tm(m.teams[1]))}${resBadge(m.teams[0], m.teams[1])}</div>`).join('')}</div>
+    </div>`).join('')}
+`).join('');
+
+function findOrder(a, b){
+  for (const o of ORDERS){
+    if (o['チーム1']===a && o['チーム2']===b) return {o, flip:false};
+    if (o['チーム1']===b && o['チーム2']===a) return {o, flip:true};
+  }
+  return null;
+}
+const players = ps => ps.length
+  ? ps.map(p => `<span class="name">${esc(nameEn(p))}</span>`).join('')
+  : '<span class="muted">TBD</span>';
+
+function scoreCell(S, k){
+  const x = S && S.cum[k-1];
+  if (!x || x[0]==null || x[1]==null) return '<td class="sc"><span class="muted">–</span></td>';
+  const [l, r] = x, w = Math.max(l, r);
+  return `<td class="sc"><span class="${l===w?'w':''}">${l}</span>-<span class="${r===w?'w':''}">${r}</span></td>`;
+}
+function orderTable(games, flip, a, b, S){
+  return `<table class="order">
+    <thead><tr><th class="no">#</th><th class="ev">Event</th><th>${esc(tm(a))}</th>${S?'<th class="sc">Score</th>':''}<th>${esc(tm(b))}</th></tr></thead>
+    <tbody>${games.map(g => {
+      const L = flip ? g['右'] : g['左'], R = flip ? g['左'] : g['右'];
+      return `<tr>
+        <td class="no">${g['順番'] ?? '–'}${g['順番'] ? `<span class="goal">to ${g['順番']*11}</span>` : ''}</td>
+        <td class="ev"><span class="ev-badge" title="${EV[g['種目']]||''}">${g['種目']}</span></td>
+        <td class="pl">${players(L)}</td>
+        ${S ? scoreCell(S, g['順番']) : ''}
+        <td class="pl">${players(R)}</td>
+      </tr>`;}).join('')}
+    </tbody></table>`;
+}
+
+let uid = 0;
+document.getElementById('order-body').innerHTML = SCHEDULE.flatMap(d => d.rounds.flatMap(r => r.matches.map(m => {
+  const [a, b] = m.teams, hit = findOrder(a, b), res = findResult(a, b), id = 'm' + (uid++);
+  let body;
+  if (!hit) {
+    body = '<div class="pending">Line-ups have not been announced yet. They will be posted once confirmed.</div>';
+  } else {
+    const sets = hit.o['セット'];
+    const S = no => res && res.sets.find(x => x.no === no);
+    body = `<div class="tabs" role="tablist">${sets.map((s,i) => { const r = S(s['セット']);
+        return `<button role="tab" aria-selected="${i===0}" data-m="${id}" data-i="${i}">Set ${s['セット']}${r ? `<small>${r.fin[0]}-${r.fin[1]}</small>` : ''}</button>`; }).join('')}</div>
+      ${sets.map((s,i) => { const r = S(s['セット']);
+        const sum = r && r.win ? `<p class="set-sum">Set ${s['セット']} won by <b>${esc(tm(r.win))}</b> (${r.fin[0]}-${r.fin[1]})</p>` : '';
+        return `<div class="set" data-m="${id}" data-i="${i}" ${i? 'hidden':''}>${sum}${orderTable(s['試合'], hit.flip, a, b, r)}</div>`; }).join('')}`;
+  }
+  const line = done(res) ? `<div class="score-line"><span class="${res.count[0]>res.count[1]?'w':''}">${esc(tm(a))}</span>
+      <span class="big">${res.count[0]} - ${res.count[1]}</span><span class="${res.count[1]>res.count[0]?'w':''}">${esc(tm(b))}</span></div>` : '';
+  return `<div class="card">
+    <div class="match-head"><span class="vs">${esc(tm(a))} vs ${esc(tm(b))}</span>
+      <span class="meta">${d.short} ${r.name} ${r.time} / Court ${m.court}</span></div>
+    ${line}
+    ${body}
+  </div>`;
+}))).join('');
+
+// Standings: wins → set difference → point difference
+(function(){
+  const T = {};
+  const add = t => T[t] ??= {t, w:0, l:0, sw:0, sl:0, pf:0, pa:0};
+  const fin = RESULTS.filter(r => r['セット'].length && r['セット'].every(s => s['勝者']));
+  if (!fin.length){
+    document.getElementById('standings-body').innerHTML = '<div class="pending">Standings will be posted after the matches.</div>';
+    return;
+  }
+  for (const r of fin){
+    const [a, b] = [r['チーム1'], r['チーム2']], [x, y] = r['セット数'];
+    add(a); add(b);
+    T[a].sw += x; T[a].sl += y; T[b].sw += y; T[b].sl += x;
+    if (x > y){ T[a].w++; T[b].l++; } else { T[b].w++; T[a].l++; }
+    for (const s of r['セット']){ T[a].pf += s['最終'][0]; T[a].pa += s['最終'][1]; T[b].pf += s['最終'][1]; T[b].pa += s['最終'][0]; }
+  }
+  const rows = Object.values(T).sort((p, q) => q.w - p.w || (q.sw-q.sl) - (p.sw-p.sl) || (q.pf-q.pa) - (p.pf-p.pa));
+  const sg = n => n > 0 ? '+' + n : String(n);
+  document.getElementById('standings-body').innerHTML = `<table class="stand">
+    <thead><tr><th>Rank</th><th style="text-align:left">Team</th><th>W-L</th><th>Sets</th><th>Pts +/-</th></tr></thead>
+    <tbody>${rows.map((t, i) => `<tr><td class="rk">${i+1}</td><td class="tm">${esc(tm(t.t))}</td>
+      <td>${t.w}-${t.l}</td><td>${t.sw}-${t.sl}</td><td>${sg(t.pf - t.pa)}</td></tr>`).join('')}</tbody></table>
+    <p class="muted" style="margin:8px 0 0">Ranked by wins, then set difference, then point difference.</p>`;
+})();
+
+document.getElementById('order-body').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-m]'); if (!btn) return;
+  const {m, i} = btn.dataset;
+  document.querySelectorAll(`[data-m="${m}"]`).forEach(el => {
+    if (el.tagName === 'BUTTON') el.setAttribute('aria-selected', el.dataset.i === i);
+    else el.hidden = el.dataset.i !== i;
+  });
+});
+</script>
+</body>
+</html>

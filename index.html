@@ -94,12 +94,17 @@
     border-radius:999px; padding:1px 9px; margin:2px 2px}
   dl.kv{display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:0}
   dl.kv dt{color:var(--sub); font-size:14px} dl.kv dd{margin:0}
+  .lang{display:flex; justify-content:flex-end; gap:6px; margin:-20px 0 14px}
+  .lang a{color:#fff; text-decoration:none; font-size:13px; font-weight:700; padding:4px 12px;
+    border:1px solid rgba(255,255,255,.6); border-radius:999px}
+  .lang a[aria-current]{background:#fff; color:var(--accent); border-color:#fff}
   footer{text-align:center; color:var(--sub); font-size:12px; padding:24px 16px 40px}
 </style>
 </head>
 <body>
 
 <header class="hero">
+  <div class="lang"><a href="index.html" aria-current="page">日本語</a><a href="en/index.html" lang="en" hreflang="en">English</a></div>
   <small>2026年度 沖縄国際交流事業</small>
   <h1>Asia Badminton Connect Series 2026</h1>
   <p>2026年12月12日（土）・13日（日）／日本・沖縄選抜・タイ・インドネシア</p>
